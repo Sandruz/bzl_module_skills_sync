@@ -1,0 +1,8 @@
+load("@bazel_env.bzl", "bazel_env")
+
+bazel_env(
+    name = "bazel_env",
+    tools = {
+        "sync-skills": "@bzl_module_skills_sync//:sync",
+    },
+)

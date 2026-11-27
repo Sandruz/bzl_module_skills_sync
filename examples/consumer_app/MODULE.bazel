@@ -1,0 +1,18 @@
+module(
+    name = "consumer_app",
+    version = "0.0.0",
+)
+
+bazel_dep(name = "your_module", version = "0.1.0")
+local_path_override(
+    module_name = "your_module",
+    path = "../your_module",
+)
+
+bazel_dep(name = "bzl_module_skills_sync", version = "0.1.0", dev_dependency = True)
+local_path_override(
+    module_name = "bzl_module_skills_sync",
+    path = "../..",
+)
+
+bazel_dep(name = "bazel_env.bzl", version = "0.8.0", dev_dependency = True)

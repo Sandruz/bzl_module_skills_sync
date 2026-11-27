@@ -1,0 +1,21 @@
+{
+  "mode": "fix",
+  "lint": "fix",
+  "warningsList": [
+    "-native-cc",
+    "-native-java",
+    "-native-py",
+    "-native-proto",
+    "-bzl-visibility",
+    "-print",
+    "-load-on-top",
+    "-list-append",
+    "-module-docstring",
+    "-function-docstring",
+    "-function-docstring-args",
+    "-unnamed-macro",
+    "-provider-params",
+    "-skylark-comment",
+    "-depset-items"
+  ]
+}

@@ -1,0 +1,50 @@
+[project]
+name = "bzl_module_skills_sync"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = ["mypy>=1.14.0", "pre-commit>=4.2.0", "ruff>=0.12.5"]
+
+[tool.ruff]
+preview = true
+line-length = 120
+lint.select = ["ALL"]
+lint.ignore = [
+  "D",      # Pydocstyle
+  "DOC",    # Pydoclint
+  "ANN",    # Type annotation requirements
+  "INP001", # Implicit namespace package
+  "COM812", # Conflicts with formatter
+  "CPY001", # Copyright notice
+]
+
+[tool.ruff.format]
+docstring-code-format = true
+skip-magic-trailing-comma = true
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.lint.per-file-ignores]
+"**/*_test.py" = ["S101", "PLR2004", "PLR6301", "T201", "PT009", "PT027"]
+"tools/sync_skills.py" = ["T201", "S404", "S603"] # CLI: prints results, runs bazel
+
+[tool.ruff.lint.pylint]
+max-args = 7
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+strict_equality = true
+exclude = ["bazel-.*", "\\.runfiles"]

@@ -1,0 +1,12 @@
+module(
+    name = "bzl_module_skills_sync",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "rules_python", version = "2.5.1")
+
+# Auto-trigger: loading registered toolchains makes Bazel fetch @agent_skills, which projects skills.
+skills = use_extension("//:extensions.bzl", "skill_projection")
+use_repo(skills, "agent_skills")
+
+register_toolchains("@agent_skills//:toolchain")

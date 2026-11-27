@@ -1,0 +1,4 @@
+module(
+    name = "rules_fake",
+    version = "1.0.0",
+)

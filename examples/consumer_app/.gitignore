@@ -1,0 +1,4 @@
+bazel-*
+.claude/skills/bazel_*
+.agents/skills/bazel_*
+.bazel_env
